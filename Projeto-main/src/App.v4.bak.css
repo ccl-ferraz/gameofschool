@@ -1,0 +1,831 @@
+/* ==========================================
+   CONFIGURAÇÕES GERAIS E RESETS
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Garante que o container ocupe a tela inteira */
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0c0817; /* Cor de segurança para o fundo */
+}
+
+/* ==========================================
+   MENU ESPACIAL (TELA SELEÇÃO)
+   ========================================== */
+.menu-espacial {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  /* Replicando e melhorando o gradiente cósmico da sua imagem */
+  background: radial-gradient(circle at top left, #2e104d 0%, #0d061f 60%, #05020a 100%);
+}
+
+/* Título Principal */
+.menu-espacial h1 {
+  color: #ffb703; /* Amarelo/Laranja brilhante */
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  /* Efeito de brilho leve no texto */
+  text-shadow: 0 0 10px rgba(255, 183, 3, 0.5), 0 0 20px rgba(255, 183, 3, 0.2);
+}
+
+/* Subtítulo (Tema) */
+.menu-espacial p {
+  color: #b39ddb; /* Roxo claro/neon para contraste */
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* Container que segura os botões organizados em linha */
+.menu-espacial button.btn-nivel {
+  display: block; /* Inicialmente empilhados para organização */
+  width: 100%;
+  max-width: 400px;
+  margin: 15px 0;
+  padding: 18px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(5px); /* Efeito de vidro */
+}
+
+/* ==========================================
+   ESTILOS ESPECÍFICOS E BRILHOS POR NÍVEL
+   ========================================== */
+
+/* Nível Fácil: Órbita (Brilho Ciano/Azul Espacial) */
+.btn-nivel.facil {
+  border: 2px solid rgba(0, 180, 216, 0.3);
+}
+.btn-nivel.facil:hover {
+  border-color: #00b4d8;
+  background: rgba(0, 180, 216, 0.1);
+  box-shadow: 0 0 20px rgba(0, 180, 216, 0.6), inset 0 0 10px rgba(0, 180, 216, 0.3);
+  transform: translateY(-4px);
+}
+
+/* Nível Normal: Constelação (Brilho Roxo/Magenta Cósmico) */
+.btn-nivel.normal {
+  border: 2px solid rgba(157, 78, 221, 0.3);
+}
+.btn-nivel.normal:hover {
+  border-color: #9d4ede;
+  background: rgba(157, 78, 221, 0.1);
+  box-shadow: 0 0 20px rgba(157, 78, 221, 0.6), inset 0 0 10px rgba(157, 78, 221, 0.3);
+  transform: translateY(-4px);
+}
+
+/* Nível Difícil: Buraco Negro (Brilho Vermelho/Alerta) */
+.btn-nivel.dificil {
+  border: 2px solid rgba(232, 41, 11, 0.3);
+}
+.btn-nivel.dificil:hover {
+  border-color: #e8290b;
+  background: rgba(232, 41, 11, 0.1);
+  box-shadow: 0 0 20px rgba(232, 41, 11, 0.6), inset 0 0 10px rgba(232, 41, 11, 0.3);
+  transform: translateY(-4px);
+}
+
+/* ==========================================
+   INTERRUPÇÃO / TELA ATIVA DO QUIZ
+   ========================================== */
+.painel-quiz {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background: radial-gradient(circle at bottom right, #1a0b36 0%, #0d061f 70%, #05020a 100%);
+  color: #ffffff;
+}
+
+/* Cabeçalho com o Status do Jogo (Nível e Questão) */
+.status-quiz {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #00b4d8; /* Cor ciano espacial por padrão */
+  text-shadow: 0 0 8px rgba(0, 180, 216, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+/* Texto do Enunciado da Pergunta */
+.texto-pergunta {
+  font-size: 1.8rem;
+  max-width: 700px;
+  text-align: center;
+  margin-bottom: 40px;
+  line-height: 1.4;
+  color: #f1f5f9;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Container que organiza as alternativas uma embaixo da outra */
+.lista-alternativas {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Espaçamento idêntico entre os botões */
+  margin-bottom: 30px;
+}
+
+/* Estilo padrão dos Botões de Alternativa */
+.btn-alternativa {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 1.05rem;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left; /* Alinha o texto da alternativa à esquerda para leitura fluida */
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+/* Efeito Hover (Foco Azul Cósmico) */
+.btn-alternativa:not(:disabled):hover {
+  background: rgba(0, 210, 255, 0.08);
+  border-color: #00d2ff;
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+  transform: translateX(5px); /* Desloca levemente para a direita ao passar o mouse */
+}
+
+/* Quando desabilitado após responder, muda o cursor */
+.btn-alternativa:disabled {
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   ESTADOS DE RESPOSTA (FEEDBACK)
+   ========================================== */
+
+/* Brilho Verde-Neon para acerto */
+.btn-alternativa.correto {
+  border-color: #39ff14 !important;
+  background: rgba(57, 255, 20, 0.12) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.6), inset 0 0 8px rgba(57, 255, 20, 0.2);
+  font-weight: 600;
+}
+
+/* Brilho Vermelho/Laranja para erro */
+.btn-alternativa.incorreto {
+  border-color: #ff3333 !important;
+  background: rgba(255, 51, 51, 0.12) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(255, 51, 51, 0.6);
+}
+
+/* ==========================================
+   PAINEL DE FUNDAMENTAÇÃO / EXPLICAÇÃO
+   ========================================== */
+.painel-explicacao {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(13, 6, 31, 0.85);
+  border: 1px solid rgba(157, 78, 221, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  animation: surgimentoSuave 0.4s ease forwards;
+}
+
+.painel-explicacao p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin-bottom: 15px;
+}
+
+/* Botão de Avançar para a Próxima Pergunta */
+.btn-avancar {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #0c0817;
+  background: #ffb703; /* Botão amarelo chamativo */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-avancar:hover {
+  background: #ffc93c;
+  box-shadow: 0 0 15px rgba(255, 183, 3, 0.6);
+}
+
+/* ==========================================
+   TELA DE RESULTADO FINAL
+   ========================================== */
+.tela-resultado {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* ALTERADO: fluxo de cima para baixo */
+  align-items: center;
+  background: #0d061f;
+  color: #ffffff;
+  padding: 40px 20px; /* ALTERADO: mais respiro no topo/base */
+  overflow-y: auto; /* NOVO: permite rolar até o botão "Jogar Novamente" */
+}
+
+.tela-resultado h2 {
+  font-size: 2.5rem;
+  color: #39ff14; /* Verde comemorativo */
+  text-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+  margin-bottom: 15px;
+}
+
+.tela-resultado p {
+  font-size: 1.3rem;
+  margin-bottom: 35px;
+  color: #e2e8f0;
+}
+
+.btn-reiniciar {
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #9d4ede;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-reiniciar:hover {
+  background: #9d4ede;
+  box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+}
+
+/* Animação simples para a caixinha de explicação aparecer elegantemente */
+@keyframes surgimentoSuave {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilo do Input de Nome */
+.campo-jogador {
+  margin-bottom: 25px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.campo-jogador input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1.1rem;
+  background: rgba(13, 6, 31, 0.7);
+  border: 2px solid rgba(157, 78, 221, 0.4);
+  border-radius: 30px;
+  color: #fff;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.campo-jogador input:focus {
+  border-color: #9d4ede;
+  box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);
+}
+
+/* Container do Ranking na tela final */
+.container-ranking {
+  width: 100%;
+  max-width: 550px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+}
+
+.container-ranking h3 {
+  color: #ffb703;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+/* Tabela do Ranking */
+.tabela-ranking {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela-ranking th, .tabela-ranking td {
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tabela-ranking th {
+  color: #00b4d8;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.tabela-ranking td {
+  color: #cbd5e1;
+  font-size: 1rem;
+}
+
+/* Cores dos textos de níveis na tabela */
+.txt-facil { color: #00b4d8; font-weight: bold; }
+.txt-normal { color: #9d4ede; font-weight: bold; }
+.txt-dificil { color: #e8290b; font-weight: bold; }
+
+/* Destaca a linha se o jogador acabou de bater aquele recorde */
+.linha-atual {
+  background: rgba(57, 255, 20, 0.1);
+  animation: pulseBrilho 2s infinite alternate;
+}
+
+.pontos-finais span {
+  color: #ffb703;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
+}
+
+@keyframes pulseBrilho {
+  from { box-shadow: inset 0 0 5px rgba(57, 255, 20, 0.2); }
+  to { box-shadow: inset 0 0 15px rgba(57, 255, 20, 0.4); }
+}
+
+/* Container das Abas */
+.abas-ranking {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 10px;
+}
+
+/* Estilo base de cada aba */
+.aba-btn {
+  flex: 1;
+  padding: 10px 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #888899;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.aba-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Aba Fácil Ativa (Brilho Ciano) */
+.aba-btn.ativa-facil {
+  color: #00b4d8;
+  border-color: #00b4d8;
+  background: rgba(0, 180, 216, 0.1);
+  box-shadow: 0 0 10px rgba(0, 180, 216, 0.3);
+}
+
+/* Aba Normal Ativa (Brilho Roxo) */
+.aba-btn.ativa-normal {
+  color: #9d4ede;
+  border-color: #9d4ede;
+  background: rgba(157, 78, 221, 0.1);
+  box-shadow: 0 0 10px rgba(157, 78, 221, 0.3);
+}
+
+/* Aba Difícil Ativa (Brilho Vermelho) */
+.aba-btn.ativa-dificil {
+  color: #e8290b;
+  border-color: #e8290b;
+  background: rgba(232, 41, 11, 0.1);
+  box-shadow: 0 0 10px rgba(232, 41, 11, 0.3);
+}
+
+/* Ajuste na coluna de data do ranking */
+.data-ranking {
+  font-size: 0.85rem;
+  color: #64748b !important;
+}
+
+/* ==========================================
+   TELA DE START / ABERTURA
+   ========================================== */
+.tela-start {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around; /* Distribui a logo e o botão com espaço entre eles */
+  align-items: center;
+  padding: 40px 20px;
+  background: radial-gradient(circle at center, #230c3d 0%, #080312 100%);
+  text-align: center;
+  position: relative; /* NOVO: referência para a logo da universidade posicionada no topo */
+}
+
+/* Container da Logo */
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: flutuar 4s ease-in-out infinite;
+}
+
+/* Ícone/Emblema em cima do título (brilho removido) */
+.logo-emblema {
+  width: 320px; 
+  height: auto;
+  margin-bottom: 5px;
+}
+
+/* NOVO: logo do jogo na tela de start (sem brilho) */
+.logo-jogo {
+  width: 340px;
+  max-width: 85vw;
+  height: auto;
+  margin-bottom: 5px;
+}
+
+/* NOVO: cartão claro que segura a logo da universidade no topo da tela de start */
+.chip-universidade {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  padding: 7px 14px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+}
+
+/* NOVO: logo da universidade (horizontal) */
+.logo-universidade {
+  width: 150px;
+  max-width: 60vw;
+  height: auto;
+  display: block;
+}
+
+/* Texto Principal da Logo */
+.logo-titulo {
+  color: #ffffff;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Palavra em destaque na logo (Ciano Neon) */
+.titulo-destaque {
+  color: #00d2ff;
+  font-size: 3.2rem;
+  text-shadow: 0 0 20px rgba(0, 210, 255, 0.6), 0 0 40px rgba(0, 210, 255, 0.3);
+}
+
+/* Subtítulo menor */
+.logo-subtitulo {
+  color: #b39ddb;
+  font-size: 1.1rem;
+  margin-top: 15px;
+  letter-spacing: 1.5px;
+  font-weight: 500;
+}
+
+/* Botão de Start Pulsante */
+.btn-iniciar-jogo {
+  padding: 18px 45px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: transparent;
+  border: 2px solid #39ff14; /* Borda Verde Neon */
+  border-radius: 40px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  animation: pulsarBotao 2s infinite; /* Faz o botão brilhar constantemente */
+}
+
+.btn-iniciar-jogo:hover {
+  background: #39ff14;
+  color: #080312;
+  box-shadow: 0 0 30px rgba(57, 255, 20, 0.8);
+  transform: scale(1.05);
+}
+
+/* ==========================================
+   ANIMAÇÕES ESPACIAIS
+   ========================================== */
+
+/* Efeito de gravidade zero (subir e descer de leve) */
+@keyframes flutuar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Efeito de pulsar de energia no botão verde */
+@keyframes pulsarBotao {
+  0% {
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+    border-color: rgba(57, 255, 20, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.8);
+    border-color: rgba(57, 255, 20, 1);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+    border-color: rgba(57, 255, 20, 0.7);
+  }
+}
+
+/* ==========================================
+   NOVO: TELA SPLASH (ABERTURA)
+   ========================================== */
+.tela-splash {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: radial-gradient(circle at center, #230c3d 0%, #080312 100%);
+  animation: surgimentoSuave 0.6s ease forwards;
+}
+
+.splash-logo {
+  width: 340px;
+  height: auto;
+  animation: flutuar 4s ease-in-out infinite; /* brilho removido, animação mantida */
+}
+
+.splash-dica {
+  margin-top: 30px;
+  color: #b39ddb;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  animation: piscarSuave 1.8s ease-in-out infinite;
+}
+
+@keyframes piscarSuave {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.85; }
+}
+
+/* ==========================================
+   NOVO: BOTÕES DA TELA DE START
+   ========================================== */
+.start-botoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Botão secundário (Tutorial) na tela de start */
+.btn-tutorial {
+  padding: 14px 40px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #b39ddb;
+  background: transparent;
+  border: 2px solid rgba(157, 78, 221, 0.5);
+  border-radius: 40px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+}
+
+.btn-tutorial:hover {
+  color: #ffffff;
+  border-color: #9d4ede;
+  box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   NOVO: TELA DE TUTORIAL
+   ========================================== */
+.tela-tutorial {
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: radial-gradient(circle at top left, #2e104d 0%, #0d061f 60%, #05020a 100%);
+}
+
+.tutorial-titulo {
+  color: #ffb703;
+  font-size: 2.2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
+}
+
+.tutorial-cartoes {
+  width: 100%;
+  max-width: 800px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.tutorial-cartao {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(157, 78, 221, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.tutorial-cartao:hover {
+  border-color: #9d4ede;
+  box-shadow: 0 0 15px rgba(157, 78, 221, 0.3);
+}
+
+.tutorial-icone {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.tutorial-cartao h3 {
+  color: #00d2ff;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.tutorial-cartao p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.btn-voltar-tutorial {
+  padding: 14px 45px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #0c0817;
+  background: #ffb703;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+}
+
+.btn-voltar-tutorial:hover {
+  background: #ffc93c;
+  box-shadow: 0 0 20px rgba(255, 183, 3, 0.6);
+}
+
+/* ==========================================
+   NOVO: BARRA DE CONTROLES DE ÁUDIO (no quiz)
+   ========================================== */
+.barra-controles {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-controle {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 210, 255, 0.4);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-controle:hover {
+  border-color: #00d2ff;
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
+}
+
+/* Estado desligado (mudo) */
+.btn-controle.off {
+  color: #888899;
+  border-color: rgba(255, 255, 255, 0.15);
+  opacity: 0.7;
+}
+
+/* ==========================================
+   NOVO: BARRA DE AJUDAS (dica e pular)
+   ========================================== */
+.barra-ajudas {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.btn-ajuda {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffb703;
+  background: rgba(255, 183, 3, 0.06);
+  border: 1px solid rgba(255, 183, 3, 0.4);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-ajuda:not(:disabled):hover {
+  background: rgba(255, 183, 3, 0.15);
+  box-shadow: 0 0 15px rgba(255, 183, 3, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-ajuda:disabled {
+  color: #64748b;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* NOVO: alternativa eliminada pela dica */
+.btn-alternativa.eliminada {
+  opacity: 0.25;
+  text-decoration: line-through;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}

@@ -1,0 +1,17 @@
+.timer-container{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #2e104d;
+    border: 2px solid #ffb703;
+    border-radius: 10px;
+    padding: 10px 20px;
+    color:#ffb703;
+    font-weight: bold;
+    font-size:1.5rem;
+    box-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
+    z-index: 100;
+}
+.timer-texto{
+    letter-spacing: 2px;
+}

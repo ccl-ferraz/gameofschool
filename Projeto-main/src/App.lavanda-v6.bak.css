@@ -1,0 +1,868 @@
+/* ==============================================================
+   TEMA "LAVANDA ILUSTRADO" (v6)
+   Referência: fundo lilás claro com textura suave, painéis em
+   roxo profundo com texto branco, pílulas com gradiente,
+   alternativas numeradas e acentos em rosa.
+   ============================================================== */
+
+:root {
+  --lavanda: #f1ecfa;          /* fundo geral */
+  --lavanda-media: #e3daf5;    /* faixas e blocos suaves */
+  --lilas: #c9b8ec;            /* detalhes decorativos */
+  --indigo: #35288c;           /* texto de destaque e títulos */
+  --painel: #3b2d72;           /* painel roxo profundo */
+  --painel-claro: #4c3c8e;     /* linhas internas do painel */
+  --roxo-vivo: #6c3ff0;        /* ação principal */
+  --roxo-vivo-escuro: #5530c4;
+  --roxo-suave: #8d6fe8;       /* ação secundária / fácil */
+  --roxo-suave-escuro: #7257cc;
+  --rosa: #e0517e;             /* pular / difícil */
+  --rosa-escuro: #c23a64;
+  --verde: #34b877;            /* acerto */
+  --verde-escuro: #268a59;
+  --vermelho: #e05252;         /* erro */
+  --vermelho-escuro: #b83e3e;
+  --texto: #4a4176;            /* texto corrido sobre lavanda */
+  --branco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--lavanda);
+}
+
+/* Títulos e botões usam a display arredondada */
+h1, h2, h3, button {
+  font-family: 'Baloo 2', 'Nunito', 'Segoe UI', sans-serif;
+}
+
+/* Fundo lavanda com "bolhas" decorativas suaves e grão fino */
+.tela-splash,
+.tela-start,
+.tela-tutorial,
+.menu-espacial,
+.painel-quiz,
+.tela-resultado {
+  background:
+    /* grão fino */
+    radial-gradient(rgba(107, 78, 190, 0.05) 1px, transparent 1.5px),
+    /* bolhas decorativas */
+    radial-gradient(circle at 8% 12%, rgba(201, 184, 236, 0.55) 0 90px, transparent 130px),
+    radial-gradient(circle at 94% 20%, rgba(224, 81, 126, 0.14) 0 70px, transparent 110px),
+    radial-gradient(circle at 12% 88%, rgba(141, 111, 232, 0.20) 0 100px, transparent 150px),
+    radial-gradient(circle at 90% 85%, rgba(201, 184, 236, 0.5) 0 90px, transparent 140px),
+    linear-gradient(180deg, #f5f1fc 0%, var(--lavanda) 55%, #e9e1f7 100%);
+  background-size: 22px 22px, auto, auto, auto, auto, auto;
+}
+
+/* ==========================================
+   TELA SPLASH (ABERTURA)
+   ========================================== */
+.tela-splash {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  animation: surgimentoSuave 0.6s ease forwards;
+}
+
+.splash-logo {
+  width: 280px;
+  max-width: 72vw;
+  height: auto;
+  background: var(--branco);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 14px 34px rgba(59, 45, 114, 0.18);
+  animation: flutuar 4s ease-in-out infinite;
+}
+
+.splash-dica {
+  margin-top: 34px;
+  color: var(--indigo);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  animation: piscarSuave 1.8s ease-in-out infinite;
+}
+
+@keyframes piscarSuave {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ==========================================
+   TELA DE START
+   ========================================== */
+.tela-start {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 34px;
+  padding: 40px 20px 90px;
+  text-align: center;
+  position: relative;
+}
+
+/* A marca da universidade fica discreta no rodapé, como na referência */
+.chip-universidade {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  display: flex;
+  align-items: center;
+}
+
+.logo-universidade {
+  width: 130px;
+  max-width: 50vw;
+  height: auto;
+  display: block;
+  opacity: 0.9;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-jogo {
+  width: 330px;
+  max-width: 82vw;
+  height: auto;
+  margin-bottom: 6px;
+}
+
+.logo-emblema { width: 320px; height: auto; }
+
+.logo-titulo {
+  color: var(--indigo);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.titulo-destaque { color: var(--roxo-suave); }
+
+/* Subtítulo limpo, sem tarja */
+.logo-subtitulo {
+  color: var(--texto);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 4px;
+  letter-spacing: 0.2px;
+}
+
+.start-botoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Ação principal: pílula roxa com seta */
+.btn-iniciar-jogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 46px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--branco);
+  background: linear-gradient(135deg, #7a4df5 0%, var(--roxo-vivo) 45%, #4b2bb8 100%);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  box-shadow: 0 10px 24px rgba(108, 63, 240, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+}
+
+.btn-iniciar-jogo::after { content: "\2192"; font-size: 1.2rem; transition: transform 0.15s ease; }
+.btn-iniciar-jogo:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.btn-iniciar-jogo:hover::after { transform: translateX(4px); }
+.btn-iniciar-jogo:active { transform: translateY(1px); box-shadow: 0 4px 12px rgba(108, 63, 240, 0.3); }
+
+/* Ação secundária: pílula contornada */
+.btn-tutorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 40px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--indigo);
+  background: rgba(255, 255, 255, 0.65);
+  border: 2px solid var(--roxo-suave);
+  border-radius: 999px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.15s ease;
+}
+
+.btn-tutorial::after { content: "\2192"; font-size: 1.1rem; transition: transform 0.15s ease; }
+.btn-tutorial:hover { background: var(--branco); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59, 45, 114, 0.15); }
+.btn-tutorial:hover::after { transform: translateX(4px); }
+.btn-tutorial:active { transform: translateY(1px); }
+
+/* ==========================================
+   TELA DE TUTORIAL
+   ========================================== */
+.tela-tutorial {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 44px 20px 54px;
+}
+
+.tutorial-titulo {
+  color: var(--indigo);
+  font-size: 2.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 28px;
+}
+
+.tutorial-cartoes {
+  width: 100%;
+  max-width: 840px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+/* Cartões brancos flutuando sobre a lavanda */
+.tutorial-cartao {
+  background: var(--branco);
+  border-radius: 22px;
+  padding: 22px;
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(59, 45, 114, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tutorial-cartao:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(59, 45, 114, 0.18);
+}
+
+.tutorial-icone {
+  font-size: 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: var(--lavanda-media);
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.tutorial-cartao h3 {
+  color: var(--indigo);
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.tutorial-cartao p {
+  color: var(--texto);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.btn-voltar-tutorial {
+  padding: 14px 46px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--branco);
+  background: linear-gradient(135deg, #7a4df5 0%, var(--roxo-vivo) 45%, #4b2bb8 100%);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 10px 24px rgba(108, 63, 240, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.btn-voltar-tutorial:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.btn-voltar-tutorial:active { transform: translateY(1px); }
+
+/* ==========================================
+   MENU DE NÍVEL
+   ========================================== */
+.menu-espacial {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.menu-espacial h1 {
+  color: var(--indigo);
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  max-width: 720px;
+}
+
+.menu-espacial p {
+  color: var(--texto);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+.menu-espacial button.btn-nivel {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 13px 0;
+  padding: 17px 30px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--branco);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+}
+
+.btn-nivel.facil {
+  background: linear-gradient(135deg, #a58cf2 0%, var(--roxo-suave) 60%);
+  box-shadow: 0 9px 22px rgba(141, 111, 232, 0.4);
+}
+
+.btn-nivel.normal {
+  background: linear-gradient(135deg, #7a4df5 0%, var(--roxo-vivo) 60%);
+  box-shadow: 0 9px 22px rgba(108, 63, 240, 0.4);
+}
+
+.btn-nivel.dificil {
+  background: linear-gradient(135deg, #ec6f95 0%, var(--rosa) 60%);
+  box-shadow: 0 9px 22px rgba(224, 81, 126, 0.4);
+}
+
+.btn-nivel:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.btn-nivel:active { transform: translateY(1px); }
+
+/* Campo de nome: pílula branca */
+.campo-jogador {
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.campo-jogador input {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  background: var(--branco);
+  border: 2px solid var(--lilas);
+  border-radius: 999px;
+  color: var(--indigo);
+  text-align: center;
+  outline: none;
+  box-shadow: 0 6px 18px rgba(59, 45, 114, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo-jogador input::placeholder { color: #a596cf; font-weight: 600; }
+
+.campo-jogador input:focus {
+  border-color: var(--roxo-vivo);
+  box-shadow: 0 6px 18px rgba(59, 45, 114, 0.1), 0 0 0 4px rgba(108, 63, 240, 0.18);
+}
+
+/* ==========================================
+   TELA DO QUIZ
+   ========================================== */
+.painel-quiz {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 30px 40px;
+  overflow-y: auto;
+  position: relative;
+  color: var(--texto);
+}
+
+/* Controles de áudio: fichas claras no canto */
+.barra-controles {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-controle {
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--indigo);
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid var(--lilas);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-controle:hover { border-color: var(--roxo-suave); transform: translateY(-1px); }
+.btn-controle:active { transform: translateY(1px); }
+.btn-controle.off { opacity: 0.5; filter: grayscale(0.7); }
+
+/* Placar: barra roxa profunda com divisórias, como na referência */
+.status-quiz {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 22px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--branco);
+  background: var(--painel);
+  border-radius: 999px;
+  padding: 13px 26px;
+  box-shadow: 0 10px 26px rgba(59, 45, 114, 0.3);
+}
+
+.status-quiz span { display: inline-flex; align-items: center; gap: 6px; }
+
+.status-quiz span + span {
+  border-left: 1.5px solid rgba(255, 255, 255, 0.2);
+  padding-left: 16px;
+}
+
+/* Painel roxo profundo: a pergunta é o topo... */
+.texto-pergunta {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  margin-bottom: 0;
+  line-height: 1.35;
+  color: var(--branco);
+  background: var(--painel);
+  border-radius: 26px 26px 0 0;
+  padding: 26px 30px 14px;
+  box-shadow: 0 16px 34px rgba(59, 45, 114, 0.32);
+  position: relative;
+}
+
+/* linha divisória decorativa sob a pergunta */
+.texto-pergunta::after {
+  content: "";
+  display: block;
+  margin: 16px auto 0;
+  width: 64%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+}
+
+/* ...e a lista de alternativas é o corpo do mesmo painel */
+.lista-alternativas {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+  background: var(--painel);
+  border-radius: 0 0 26px 26px;
+  padding: 16px 22px 24px;
+  box-shadow: 0 16px 34px rgba(59, 45, 114, 0.32);
+  counter-reset: alternativa;
+}
+
+/* Alternativas: linhas translúcidas com numeração em bolinha */
+.btn-alternativa {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  color: var(--branco);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  counter-increment: alternativa;
+  transition: transform 0.13s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-alternativa::before {
+  content: counter(alternativa);
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--roxo-suave);
+  color: var(--branco);
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  border-radius: 50%;
+}
+
+.btn-alternativa:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateX(4px);
+}
+
+.btn-alternativa:disabled { cursor: not-allowed; }
+
+/* Acerto */
+.btn-alternativa.correto {
+  background: var(--verde) !important;
+  border-color: var(--verde) !important;
+  color: var(--branco) !important;
+  font-weight: 800;
+}
+.btn-alternativa.correto::before { background: var(--verde-escuro); }
+
+/* Erro */
+.btn-alternativa.incorreto {
+  background: var(--vermelho) !important;
+  border-color: var(--vermelho) !important;
+  color: var(--branco) !important;
+}
+.btn-alternativa.incorreto::before { background: var(--vermelho-escuro); }
+
+/* Eliminada pela dica */
+.btn-alternativa.eliminada {
+  opacity: 0.3;
+  text-decoration: line-through;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-alternativa.eliminada::before { background: #6b6493; }
+
+/* Ajudas: Dica roxa e Pular rosa, como na referência */
+.barra-ajudas {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.btn-ajuda {
+  flex: 1;
+  padding: 13px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--branco);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.15s ease;
+}
+
+/* primeira ficha = Dica (roxa) */
+.barra-ajudas .btn-ajuda:first-child {
+  background: linear-gradient(135deg, #a58cf2 0%, var(--roxo-suave) 60%);
+  box-shadow: 0 8px 20px rgba(141, 111, 232, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* segunda ficha = Pular (rosa) */
+.barra-ajudas .btn-ajuda:last-child {
+  background: linear-gradient(135deg, #ec6f95 0%, var(--rosa) 60%);
+  box-shadow: 0 8px 20px rgba(224, 81, 126, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-ajuda:not(:disabled):hover { filter: brightness(1.06); transform: translateY(-2px); }
+.btn-ajuda:not(:disabled):active { transform: translateY(1px); }
+
+.btn-ajuda:disabled {
+  background: #cfc8e4 !important;
+  color: #8f87b3;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+
+/* Painel de fundamentação: cartão branco */
+.painel-explicacao {
+  width: 100%;
+  max-width: 700px;
+  background: var(--branco);
+  border-radius: 20px;
+  padding: 20px 22px;
+  margin-top: 2px;
+  box-shadow: 0 12px 28px rgba(59, 45, 114, 0.16);
+  animation: surgimentoSuave 0.35s ease forwards;
+}
+
+.painel-explicacao p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.painel-explicacao strong { color: var(--indigo); }
+
+.btn-avancar {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--branco);
+  background: linear-gradient(135deg, #7a4df5 0%, var(--roxo-vivo) 45%, #4b2bb8 100%);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 10px 24px rgba(108, 63, 240, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.btn-avancar:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.btn-avancar:active { transform: translateY(1px); }
+
+/* ==========================================
+   TELA DE RESULTADO / RANKING
+   ========================================== */
+.tela-resultado {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  color: var(--texto);
+  padding: 44px 20px;
+  overflow-y: auto; /* garante acesso ao botão "Jogar Novamente" */
+}
+
+.tela-resultado h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--indigo);
+  margin-bottom: 10px;
+}
+
+.tela-resultado p {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 26px;
+  color: var(--texto);
+}
+
+.pontos-finais span {
+  display: inline-block;
+  color: var(--branco);
+  background: linear-gradient(135deg, #7a4df5 0%, var(--roxo-vivo) 60%);
+  border-radius: 12px;
+  padding: 3px 16px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(108, 63, 240, 0.35);
+}
+
+/* Quadro de recordes: painel roxo profundo */
+.container-ranking {
+  width: 100%;
+  max-width: 580px;
+  background: var(--painel);
+  border-radius: 26px;
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 16px 36px rgba(59, 45, 114, 0.32);
+}
+
+.container-ranking h3 {
+  color: var(--branco);
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.abas-ranking {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.aba-btn {
+  flex: 1;
+  padding: 10px 5px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.13s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.aba-btn:hover { color: var(--branco); transform: translateY(-1px); }
+
+.aba-btn.ativa-facil {
+  color: var(--branco);
+  background: linear-gradient(135deg, #a58cf2 0%, var(--roxo-suave) 60%);
+  border-color: transparent;
+}
+
+.aba-btn.ativa-normal {
+  color: var(--branco);
+  background: linear-gradient(135deg, #7a4df5 0%, var(--roxo-vivo) 60%);
+  border-color: transparent;
+}
+
+.aba-btn.ativa-dificil {
+  color: var(--branco);
+  background: linear-gradient(135deg, #ec6f95 0%, var(--rosa) 60%);
+  border-color: transparent;
+}
+
+.tabela-ranking {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela-ranking th, .tabela-ranking td {
+  padding: 12px 14px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+}
+
+.tabela-ranking th {
+  color: var(--lilas);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tabela-ranking td {
+  color: var(--branco);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.txt-facil { color: #c3b1f7 !important; font-weight: 800; }
+.txt-normal { color: #b39bfa !important; font-weight: 800; }
+.txt-dificil { color: #f6a3bd !important; font-weight: 800; }
+
+.linha-atual {
+  background: rgba(52, 184, 119, 0.22);
+  animation: pulseBrilho 2s infinite alternate;
+}
+
+@keyframes pulseBrilho {
+  from { box-shadow: inset 0 0 0 1.5px rgba(52, 184, 119, 0.35); }
+  to { box-shadow: inset 0 0 0 3px rgba(52, 184, 119, 0.65); }
+}
+
+.data-ranking {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55) !important;
+  font-weight: 600 !important;
+}
+
+.btn-reiniciar {
+  padding: 16px 46px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #7a4df5 0%, var(--roxo-vivo) 45%, #4b2bb8 100%);
+  color: var(--branco);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 10px 24px rgba(108, 63, 240, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease, filter 0.2s ease;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.btn-reiniciar:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.btn-reiniciar:active { transform: translateY(1px); }
+
+/* ==========================================
+   ANIMAÇÕES
+   ========================================== */
+@keyframes surgimentoSuave {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flutuar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Acessibilidade: desliga animações decorativas para quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo,
+  .splash-dica,
+  .linha-atual {
+    animation: none;
+  }
+}

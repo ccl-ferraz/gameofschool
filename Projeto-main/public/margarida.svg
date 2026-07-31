@@ -1,0 +1,27 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Margarida">
+  <defs>
+    <radialGradient id="fundoMargarida" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#c9a3fc"/>
+      <stop offset="100%" stop-color="#8a5be0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#fundoMargarida)"/>
+  <!-- pétalas -->
+  <g fill="#ffffff" stroke="#eadcff" stroke-width="1.5">
+    <g>
+      <ellipse cx="100" cy="52" rx="20" ry="30"/>
+      <ellipse cx="100" cy="148" rx="20" ry="30"/>
+      <ellipse cx="52" cy="100" rx="30" ry="20"/>
+      <ellipse cx="148" cy="100" rx="30" ry="20"/>
+    </g>
+    <g transform="rotate(45 100 100)">
+      <ellipse cx="100" cy="52" rx="19" ry="29"/>
+      <ellipse cx="100" cy="148" rx="19" ry="29"/>
+      <ellipse cx="52" cy="100" rx="29" ry="19"/>
+      <ellipse cx="148" cy="100" rx="29" ry="19"/>
+    </g>
+  </g>
+  <!-- miolo -->
+  <circle cx="100" cy="100" r="26" fill="#ffc93c" stroke="#e0a41f" stroke-width="3"/>
+  <circle cx="100" cy="100" r="12" fill="#ffd76b"/>
+</svg>

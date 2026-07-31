@@ -1,0 +1,20 @@
+/* Timer no tema noturno: ficha de vidro escuro, canto superior direito */
+.timer-container{
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: rgba(16, 4, 58, 0.78);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    padding: 10px 20px;
+    color: #ffffff;
+    font-family: 'Baloo 2', 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.45rem;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 18px rgba(255, 94, 168, 0.3), 0 8px 20px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+.timer-texto{
+    letter-spacing: 2px;
+}
